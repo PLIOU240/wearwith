@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WearWith — 买前先问衣橱</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div>
+    <h1>WearWith <span>买前先问衣橱</span></h1>
+    <p>虚拟试穿 × 衣橱兼容度 — 下单前先看这件能搭几套、值不值。</p>
+  </div>
+  <div id="credits">Clothsy 额度：读取中…</div>
+</header>
+
+<main>
+  <section class="card">
+    <div class="row" style="justify-content: space-between">
+      <h2 style="margin:0">开始之前</h2>
+      <button class="btn ghost small" id="demoBtn">一键加载演示数据</button>
+    </div>
+    <p class="hint">演示数据会加载一张模特全身照、一件棕色夹克和 3 件基础单品，方便直接体验。</p>
+  </section>
+
+  <section class="card">
+    <h2>1 · 我的照片</h2>
+    <p class="hint">请用<b>清晰、正面、全身</b>的照片：光线充足、不要裁切、不要侧身。照片不清晰会被试穿服务拒绝（不会扣额度）。</p>
+    <div class="row">
+      <label class="btn ghost" for="personInput">上传全身照</label>
+      <input type="file" id="personInput" accept="image/jpeg,image/png">
+      <span id="personName" class="hint"></span>
+    </div>
+    <img id="personPreview" class="preview" style="display:none" alt="我的照片">
+    <label class="consent"><input type="checkbox" id="consentBox" checked> 我同意将这张照片用于虚拟试穿处理（仅本次会话使用，不会保存到服务器以外的地方）。</label>
+  </section>
+
+  <section class="card">
+    <h2>2 · 我的衣橱 <span style="color:#999;font-size:13px">（最多 8 件常穿单品）</span></h2>
+    <p class="hint">上传你平时最常穿的基础单品（牛仔裤、白 T、衬衫、半裙…）。每件选一个最常穿的场景，系统会按场景给你搭 3 套。</p>
+    <div class="row">
+      <label class="btn ghost" for="closetInput">上传单品</label>
+      <input type="file" id="closetInput" accept="image/jpeg,image/png" multiple>
+      <span class="hint" id="closetCount">已添加 0 / 8</span>
+    </div>
+    <div class="grid" id="closetGrid"></div>
+  </section>
+
+  <section class="card">
+    <h2>3 · 待购单品</h2>
+    <p class="hint">上传商品图，或粘贴商品图片链接；再填个价格，系统会算单次穿着成本（CPW）。</p>
+    <div class="row">
+      <label class="btn ghost" for="garmentInput">上传商品图</label>
+      <input type="file" id="garmentInput" accept="image/jpeg,image/png">
+      <input type="text" id="garmentUrl" placeholder="或粘贴图片链接 https://…">
+      <button class="btn ghost small" id="garmentUrlBtn">导入链接</button>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <input type="text" id="garmentName" placeholder="单品名称（例：棕色飞行员夹克）" style="flex:2">
+      <input type="number" id="garmentPrice" placeholder="价格 ¥" min="0" step="1">
+    </div>
+    <img id="garmentPreview" class="preview" style="display:none" alt="待购单品">
+  </section>
+
+  <section class="card">
+    <button class="btn" id="runBtn" disabled>测试衣橱兼容度</button>
+    <div id="status"></div>
+  </section>
+
+  <section class="card" id="resultSection" style="display:none">
+    <h2>试穿矩阵</h2>
+    <div class="score-row">
+      <div class="score-big"><span id="scoreNum">–</span><small>/100</small></div>
+      <div class="score-meta">
+        <div>衣橱兼容分 <b id="scoreLabel"></b></div>
+        <div>预估单次穿着成本 <b id="cpwNum">–</b></div>
+        <div>预估每年穿 <b id="wearsNum">–</b> 次 · 可解锁穿搭 <b id="occNum">–</b></div>
+      </div>
+    </div>
+    <div id="riskBanner"></div>
+    <p class="hint" id="summaryText" style="margin-top:12px"></p>
+    <div class="looks" id="looks"></div>
+    <div class="row" style="margin-top:16px">
+      <button class="btn ghost" id="addCompareBtn">加入对比板</button>
+    </div>
+  </section>
+
+  <section class="card" id="compareSection">
+    <h2>购物车对比板</h2>
+    <p class="hint">把 2 件纠结中的单品并排对比：谁更百搭、谁穿一次更便宜，一目了然。</p>
+    <div class="compare-grid" id="compareGrid"></div>
+    <div class="row" style="margin-top:14px">
+      <button class="btn ghost" id="pollBtn" disabled>生成好友投票卡</button>
+      <button class="btn ghost small" id="clearCompareBtn">清空对比板</button>
+    </div>
+    <div id="pollArea"></div>
+  </section>
+</main>
+
+<footer>WearWith MVP · HackTheFashion Global'26 · 试穿由 Clothsy API 提供，兼容分由 Gemini 视觉模型计算 · 演示数据仅用于本地测试</footer>
+<script src="app.js"></script>
+</body>
+</html>

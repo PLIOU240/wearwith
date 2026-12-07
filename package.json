@@ -1,0 +1,1 @@
+{"dependencies":{"clothsy-ai":"^0.1.1","express":"^5.1.0","multer":"^2.0.2"},"description":"WearWith — closet-aware shopping copilot for HackTheFashion Global'26. Clothsy try-on + Gemini vision scoring.","name":"wearwith","private":true,"scripts":{"start":"node server.js","test":"node test-e2e.mjs"},"type":"module","version":"0.1.0"}
